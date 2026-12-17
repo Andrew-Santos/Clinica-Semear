@@ -13,13 +13,8 @@
     <meta name="apple-mobile-web-app-title" content="Clínica Semear" />
     <link rel="manifest" href="https://clinica-semear.teamcriativa.com/icones/site.webmanifest" />
 
-    <!-- ===================== GOOGLE ANALYTICS (GA4) ===================== -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRX3YRPLMB"></script>
+    <!-- ===================== REDIRECIONAMENTO PARA A AVALIAÇÃO ===================== -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){ dataLayer.push(arguments); }
-        gtag('js', new Date());
-
         var URL_DESTINO = "https://search.google.com/local/writereview?placeid=ChIJK_t_vV45FAcRZA391K9dM6w";
         var jaRedirecionou = false;
 
@@ -29,14 +24,7 @@
             window.location.href = URL_DESTINO;
         }
 
-        // Envia o pageview e só redireciona depois que o GA confirmar o envio
-        gtag('config', 'G-KRX3YRPLMB', {
-            'page_path': window.location.pathname,
-            'event_callback': irParaDestino
-        });
-
-        // Rede de segurança: se o GA não responder (adblock, rede lenta, etc.)
-        // redireciona mesmo assim após a animação
+        // redireciona após a animação
         setTimeout(irParaDestino, 1800);
     </script>
 
